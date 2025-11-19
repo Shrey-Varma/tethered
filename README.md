@@ -1,6 +1,6 @@
 # Tethered
 
-> **Where your strategy, data, and ideas live together in real time.**
+> **Stay in Sync, Not in Screenshots**
 
 ## Overview
 
