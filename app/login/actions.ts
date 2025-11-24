@@ -20,7 +20,7 @@ export async function login(formData: FormData) {
     }
 
     revalidatePath('/', 'layout')
-    redirect('/')
+    redirect('/dashboard')
 }
 
 export async function signup(formData: FormData) {
@@ -76,3 +76,24 @@ export async function updatePassword(formData: FormData) {
     revalidatePath('/', 'layout')
     redirect('/?message=Password updated successfully')
 }
+
+export async function signInWithGoogle() {
+    const supabase = await createClient()
+    const origin = (await headers()).get('origin')
+
+    const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: `${origin}/auth/callback?next=/dashboard`,
+        },
+    })
+
+    if (error) {
+        redirect('/login?error=Could not authenticate with Google')
+    }
+
+    if (data.url) {
+        redirect(data.url) // Redirect to Google OAuth consent screen
+    }
+}
+
