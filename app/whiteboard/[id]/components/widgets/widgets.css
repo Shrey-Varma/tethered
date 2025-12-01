@@ -1,0 +1,294 @@
+/* Tethered Widget Styles - Branded Design System */
+
+.tethered-widget {
+    position: relative;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    border: 2px solid rgba(59, 130, 246, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 280px;
+    min-height: 200px;
+    font-family: var(--font-space-grotesk), sans-serif;
+    color: #ffffff;
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.1),
+        0 0 20px rgba(59, 130, 246, 0.1);
+    transition: all 0.3s ease;
+}
+
+.tethered-widget:hover {
+    border-color: rgba(59, 130, 246, 0.6);
+    box-shadow:
+        0 8px 12px rgba(0, 0, 0, 0.15),
+        0 0 30px rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Brand Accent - Blue gradient bar at top */
+.widget-brand-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    border-radius: 14px 14px 0 0;
+}
+
+/* Widget Header */
+.widget-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-top: 4px;
+}
+
+.widget-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+}
+
+.crypto-icon {
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);
+}
+
+.error-icon {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.widget-title-group {
+    flex: 1;
+}
+
+.widget-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.widget-subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    color: #9ca3af;
+    margin-top: 2px;
+}
+
+/* Widget Body */
+.widget-body {
+    margin: 16px 0;
+}
+
+/* Crypto Widget Specific */
+.crypto-price-main {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.crypto-change {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.crypto-change.positive {
+    color: #10b981;
+}
+
+.crypto-change.negative {
+    color: #ef4444;
+}
+
+.change-icon {
+    font-size: 10px;
+}
+
+.change-value {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.crypto-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Widget Footer */
+.widget-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.widget-timestamp {
+    font-size: 11px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.widget-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.widget-freeze-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #9ca3af;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.widget-freeze-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #3b82f6;
+}
+
+.widget-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #3b82f6;
+    letter-spacing: 0.05em;
+}
+
+.widget-badge.frozen {
+    background: rgba(156, 163, 175, 0.2);
+    border-color: rgba(156, 163, 175, 0.4);
+    color: #9ca3af;
+}
+
+.widget-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.widget-badge:not(.frozen)::before {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.widget-badge.frozen::before {
+    animation: none;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Loading State */
+.tethered-widget.loading {
+    opacity: 0.7;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(59, 130, 246, 0.2);
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error State */
+.tethered-widget.error {
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.error-message {
+    color: #ef4444;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .tethered-widget {
+        min-width: 240px;
+        padding: 16px;
+    }
+
+    .crypto-price-main {
+        font-size: 24px;
+    }
+
+    .crypto-stats {
+        grid-template-columns: 1fr;
+    }
+}

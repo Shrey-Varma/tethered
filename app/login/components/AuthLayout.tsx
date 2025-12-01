@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "../../components/Icons";
 
 interface AuthLayoutProps {
@@ -10,10 +11,10 @@ export function AuthLayout({ isSignUp, children }: AuthLayoutProps) {
         <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-4">
             <div className="w-full max-w-md">
                 <div className="text-center mb-8">
-                    <div className="flex items-center justify-center gap-2 font-bold text-2xl mb-2">
+                    <Link href="/dashboard" className="inline-flex items-center justify-center gap-2 font-bold text-2xl mb-2 hover:opacity-80 transition-opacity">
                         <Logo className="w-8 h-8 text-blue-500" />
                         <span>Tethered</span>
-                    </div>
+                    </Link>
                     <h1 className="text-2xl font-bold text-zinc-200">
                         {isSignUp ? 'Create an account' : 'Welcome back'}
                     </h1>

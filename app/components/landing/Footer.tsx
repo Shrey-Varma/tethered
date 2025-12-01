@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "../Icons";
 
 export function Footer() {
@@ -6,10 +7,10 @@ export function Footer() {
             <div className="container mx-auto px-6">
                 <div className="grid md:grid-cols-4 gap-12 mb-12">
                     <div className="col-span-2">
-                        <div className="flex items-center gap-2 font-bold text-xl mb-4">
+                        <Link href="/dashboard" className="inline-flex items-center gap-2 font-bold text-xl mb-4 hover:opacity-80 transition-opacity">
                             <Logo className="w-6 h-6 text-blue-500" />
                             <span>Tethered</span>
-                        </div>
+                        </Link>
                         <p className="text-zinc-500 max-w-sm">
                             Where your strategy, data, and ideas live together in real time.
                         </p>
@@ -34,7 +35,7 @@ export function Footer() {
                     </div>
                 </div>
                 <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-zinc-600">
-                    <p>© 2024 Tethered Inc. All rights reserved.</p>
+                    <p>© 2025 Tethered Inc. All rights reserved.</p>
                     <div className="flex gap-6">
                         <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
                         <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
