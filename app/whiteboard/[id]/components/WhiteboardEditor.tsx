@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
-import { Tldraw, Editor, TLStoreSnapshot } from "tldraw";
+import {
+    Tldraw,
+    Editor,
+    TLStoreSnapshot,
+    TLUiOverrides,
+    DefaultMainMenu,
+    TldrawUiMenuItem,
+    useIsToolSelected,
+    useTools
+} from "tldraw";
 import "tldraw/tldraw.css";
 import "./widgets/widgets.css";
 import "./widgets/overlay.css";
@@ -158,6 +167,15 @@ export function WhiteboardEditor({ projectId, projectName, initialData }: Whiteb
         return `Saved at ${lastSaved.toLocaleTimeString()}`;
     };
 
+    // UI overrides to hide embed menu item
+    const uiOverrides: TLUiOverrides = {
+        actions(editor, actions) {
+            // Remove the insert-embed action
+            const { 'insert-embed': _, ...rest } = actions;
+            return rest;
+        },
+    };
+
     return (
         <div className="fixed inset-0 flex flex-col bg-white">
             {/* Top Bar */}
@@ -201,7 +219,7 @@ export function WhiteboardEditor({ projectId, projectName, initialData }: Whiteb
 
             {/* Tldraw Canvas */}
             <div className="flex-1 relative">
-                <Tldraw onMount={handleMount} />
+                <Tldraw onMount={handleMount} overrides={uiOverrides} />
             </div>
 
             {/* Widget Overlay - Outside tldraw container */}
