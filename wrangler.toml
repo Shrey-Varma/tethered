@@ -1,0 +1,33 @@
+
+name = "tethered-multiplayer"
+main = "worker/worker.ts"
+compatibility_date = "2025-05-08"
+compatibility_flags = ["nodejs_compat"]
+upload_source_maps = true
+preview_urls = true
+account_id = "656b2bc379a03e0ced20f4b37671f899"
+
+# Supabase configuration (set via wrangler secret)
+# To set secrets, run:
+# npx wrangler secret put SUPABASE_URL
+# npx wrangler secret put SUPABASE_ANON_KEY
+
+[observability]
+enabled = true
+
+# Set up the durable object used for each tldraw room
+[durable_objects]
+bindings = [
+    { name = "TLDRAW_DURABLE_OBJECT", class_name = "TldrawDurableObject" },
+]
+
+# Durable objects require migrations to create/modify/delete them
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TldrawDurableObject"]
+
+# We store rooms and asset uploads in an R2 bucket
+[[r2_buckets]]
+binding = 'TLDRAW_BUCKET'
+bucket_name = 'tethered-multiplayer'
+preview_bucket_name = 'tethered-multiplayer-preview'

@@ -2,44 +2,37 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { RoomSettingsModal } from "./RoomSettingsModal";
 
 interface ProjectCardProps {
     id: string;
     name: string;
     updatedAt: string;
+    role: string;
     onDelete: (id: string) => void;
+    onUpdate: (id: string, updates: { name?: string }) => void;
 }
 
-export function ProjectCard({ id, name, updatedAt, onDelete }: ProjectCardProps) {
+export function ProjectCard({ id, name, updatedAt, role, onDelete, onUpdate }: ProjectCardProps) {
     const router = useRouter();
-    const [isDeleting, setIsDeleting] = useState(false);
+    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+    const [displayName, setDisplayName] = useState(name);
 
     const handleOpen = () => {
-        router.push(`/whiteboard/${id}`);
+        router.push(`/rooms/${id}`);
     };
 
-    const handleDelete = async (e: React.MouseEvent) => {
+    const handleSettingsClick = (e: React.MouseEvent) => {
         e.stopPropagation();
+        setIsSettingsOpen(true);
+    };
 
-        if (!confirm(`Are you sure you want to delete "${name}"?`)) {
-            return;
-        }
-
-        setIsDeleting(true);
-        try {
-            const response = await fetch(`/api/projects/${id}`, {
-                method: "DELETE",
-            });
-
-            if (!response.ok) {
-                throw new Error("Failed to delete project");
-            }
-
+    const handleSettingsUpdate = (updates: { name?: string; deleted?: boolean }) => {
+        if (updates.deleted) {
             onDelete(id);
-        } catch (error) {
-            console.error("Error deleting project:", error);
-            alert("Failed to delete project. Please try again.");
-            setIsDeleting(false);
+        } else if (updates.name) {
+            setDisplayName(updates.name);
+            onUpdate(id, { name: updates.name });
         }
     };
 
@@ -60,62 +53,72 @@ export function ProjectCard({ id, name, updatedAt, onDelete }: ProjectCardProps)
     };
 
     return (
-        <div
-            onClick={handleOpen}
-            className="group relative bg-zinc-900/50 border border-white/10 rounded-2xl p-6 hover:border-blue-500/50 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-blue-500/10"
-        >
-            {/* Gradient Accent */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <>
+            <div
+                onClick={handleOpen}
+                className="group relative bg-zinc-900/50 border border-white/10 rounded-2xl p-6 hover:border-blue-500/50 transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-blue-500/10"
+            >
+                {/* Gradient Accent */}
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-            <div className="relative">
-                {/* Thumbnail Placeholder */}
-                <div className="w-full h-40 bg-zinc-800/50 rounded-lg mb-4 flex items-center justify-center border border-white/5 group-hover:border-blue-500/20 transition-colors">
-                    <svg
-                        className="w-12 h-12 text-zinc-600 group-hover:text-blue-500/50 transition-colors"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                        />
-                    </svg>
-                </div>
-
-                {/* Project Info */}
-                <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-semibold text-white truncate group-hover:text-blue-400 transition-colors">
-                            {name}
-                        </h3>
-                        <p className="text-sm text-zinc-500 mt-1">
-                            Updated {formatDate(updatedAt)}
-                        </p>
+                <div className="relative">
+                    {/* Thumbnail Placeholder */}
+                    <div className="w-full h-40 bg-zinc-800/50 rounded-lg mb-4 flex items-center justify-center border border-white/5 group-hover:border-blue-500/20 transition-colors">
+                        <svg
+                            className="w-12 h-12 text-zinc-600 group-hover:text-blue-500/50 transition-colors"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={1.5}
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                            />
+                        </svg>
                     </div>
 
-                    {/* Delete Button */}
-                    <button
-                        onClick={handleDelete}
-                        disabled={isDeleting}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-red-500/10 rounded-lg text-zinc-400 hover:text-red-400 disabled:opacity-50"
-                        title="Delete project"
-                    >
-                        {isDeleting ? (
-                            <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                            </svg>
-                        ) : (
+                    {/* Project Info */}
+                    <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                            <h3 className="text-lg font-semibold text-white truncate group-hover:text-blue-400 transition-colors">
+                                {displayName}
+                            </h3>
+                            <div className="flex items-center gap-2 mt-1">
+                                <p className="text-sm text-zinc-500">
+                                    Updated {formatDate(updatedAt)}
+                                </p>
+                                {role !== "owner" && (
+                                    <span className="text-xs px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded">
+                                        {role}
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Settings Button */}
+                        <button
+                            onClick={handleSettingsClick}
+                            className="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-white"
+                            title="Room settings"
+                        >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
-                        )}
-                    </button>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
+
+            {/* Settings Modal */}
+            <RoomSettingsModal
+                roomId={id}
+                isOpen={isSettingsOpen}
+                onClose={() => setIsSettingsOpen(false)}
+                onUpdate={handleSettingsUpdate}
+            />
+        </>
     );
 }

@@ -1,0 +1,68 @@
+/* Room wrapper styles */
+.RoomWrapper {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #1e1e1e;
+}
+
+.RoomWrapper-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 14px;
+    z-index: 100;
+}
+
+.RoomWrapper-copy {
+    margin-left: auto;
+    padding: 6px 12px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 6px;
+    color: rgb(96, 165, 250);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.RoomWrapper-copy:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+.RoomWrapper-copied {
+    position: absolute;
+    top: -30px;
+    right: 0;
+    padding: 4px 8px;
+    background: rgba(34, 197, 94, 0.9);
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.RoomWrapper-content {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
